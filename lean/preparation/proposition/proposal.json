@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In any nontrivial character tuple, some non-reservoir block $j$ carries a nontrivial character $\\chi$",
+      "id": "tuple",
+      "lean_fragment": "(∃ i, χ i ≠ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the reservoir carries the trivial character",
+      "id": "reservoir",
+      "lean_fragment": "χ R = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Pick $m$ disjoint pairs of positions in advance, one position in $j$ and one in $R$ in each pair",
+      "id": "depth",
+      "lean_fragment": "∀ m : ℕ, (∀ i, m ≤ levBlockSize B i) → m ≤ Fintype.card G / 8 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Iterating the conditional estimate bounds every nontrivial Fourier coefficient by $(3/4)^m$",
+      "id": "bound",
+      "lean_fragment": "‖levFourierCoeff G B χ‖ ≤ ((3 : ℝ) / 4) ^ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-470920011d997441b05359a8bad41439694572ba",
+  "reading": {
+    "en": {
+      "contribution": "The bound controls the whole joint law of the block sums on the Fourier side. It is strictly stronger information than the pointwise estimate of Lemma 1, which follows from it by Fourier inversion, and it is the step where the swapping argument is actually used.",
+      "credit": "Weiming Kong states and justifies this bound in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed. An independent reviewer of the first Lean4Human inventory of this edition pointed out that the bound is a separate statement from inequality (2).",
+      "motivation": "Cut a shuffled finite abelian group into blocks. How small is every nontrivial Fourier coefficient of the joint distribution of the block sums?",
+      "statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Suppose $n\\ge 8$ and let $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$. Let $\\chi_i$, for $i\\ne R$, be characters of $G$ that are not all trivial. Then $$\\left|\\mathbb{E}\\prod_{i\\ne R}\\chi_i(U_i)\\right|\\le\\left(\\frac34\\right)^{m}.$$",
+      "title": "Decay of the joint Fourier coefficients of block sums in a random ordering of a finite abelian group"
+    },
+    "zh": {
+      "contribution": "这一估计在傅里叶一侧控制了各分块和的整个联合分布。它比引理 1 的逐点估计包含更多信息，后者由它经傅里叶反演推出；配对交换的论证正是用在这一步。",
+      "credit": "这一估计由 Weiming Kong 在所引预印本中写出并论证。预印本声明论证借助 AI 研究代理完成，尚未经同行评议。本版在 Lean4Human 的第一份清单的一位独立核验者指出，它是与不等式 (2) 不同的独立命题。",
+      "motivation": "把随机排列的有限阿贝尔群切成若干块，各块之和的联合分布的每个非平凡傅里叶系数有多小？",
+      "statement": "设 $G$ 是 $n$ 阶有限阿贝尔群，$x_1,\\dots,x_n$ 是其全体元素的均匀随机排列。把位置 $1,\\dots,n$ 分成 $r+1$ 个非空块 $B_0,\\dots,B_r$，大小为 $b_0,\\dots,b_r$，记 $U_i=\\sum_{j\\in B_i}x_j$，并取 $R$ 为最大的一块。设 $n\\ge 8$，并令 $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$。对每个 $i\\ne R$ 取 $G$ 的特征 $\\chi_i$，且它们不全平凡。则 $$\\left|\\mathbb{E}\\prod_{i\\ne R}\\chi_i(U_i)\\right|\\le\\left(\\frac34\\right)^{m}.$$",
+      "title": "有限阿贝尔群随机排列中分块和的联合傅里叶系数的衰减"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-100034-4B54-JointFourierCoefficientsOfBlockSumsDecayGeometrically",
+  "review_scope": {
+    "boundary_cases": "With a single block there is no block outside the reservoir, so no admissible character tuple exists and the statement is empty. For m equal to zero the bound is one and holds because every character value has modulus one. When a block outside the reservoir has one position and carries the only nontrivial character, the coefficient is zero.",
+    "correspondence": {
+      "conclusion": "The modulus of the mean, over all orderings, of the product of the character values at the block sums is at most three quarters raised to the power m.",
+      "correspondence": "The mean is the sum over all bijections from positions to group elements divided by the factorial of the order. Characters are additive characters with complex values, one for each block label. The reservoir label is required to carry the trivial character, so the product over all labels equals the product over the labels outside the reservoir. The tuple is nontrivial when some label carries a character different from the trivial one. The source fixes m as the minimum of the smallest block size and the floor of one eighth of the order. The formal statement quantifies over every natural number m bounded by both quantities, which is equivalent.",
+      "definitions": "A partition of positions into blocks is given as a function assigning to each position its block label. Nonempty blocks correspond to every label having positive fibre size. The reservoir is any label of largest fibre size.",
+      "hypotheses": "The blocks are nonempty and cover every position once. The reservoir is a block of largest size. The order is at least eight. The character tuple is trivial on the reservoir and nontrivial on some other block.",
+      "reviewer": "site-review-JqVl21yYnj8h8eQ1_ozZOTDVsy-44SQoL475CRipDmg",
+      "scope": "Only the bound on nontrivial joint Fourier coefficients. The Fourier inversion that yields inequality (2), the character sum bound and the one pair moment bounds are separate points.",
+      "source_statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Suppose $n\\ge 8$ and let $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$. Let $\\chi_i$, for $i\\ne R$, be characters of $G$ that are not all trivial. Then $$\\left|\\mathbb{E}\\prod_{i\\ne R}\\chi_i(U_i)\\right|\\le\\left(\\frac34\\right)^{m}.$$"
+    },
+    "dependencies": "Mathlib finite types, additive commutative groups, equivalences as bijections, finite sums, filters on finite sets and real powers.",
+    "domains": "Finite additive commutative groups in the lowest universe, block labels in a finite index type with one more element than the natural number of free blocks, group valued targets and real probabilities.",
+    "nonvacuity": "For the cyclic group of order eight split into two blocks of four positions, with a nontrivial character on the block outside the reservoir, the hypotheses hold with m equal to one and the largest coefficient modulus found by full enumeration is about 0.086.",
+    "preparer": "site-publication-470920011d997441b05359a8bad41439694572ba",
+    "reviewer": "site-review-JqVl21yYnj8h8eQ1_ozZOTDVsy-44SQoL475CRipDmg",
+    "source_sha256": "67537771eef9b70cf28ee188c9df0f0e0dedc9aec044a079b84af6714f909d88",
+    "target_digest": "79df099a6432568587d4b6b75097b752ba201c68d1d643396632b50145776f2c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weiming Kong"
+    ],
+    "locator": "Section 2 Joint block-sum estimates, page 2, proof of Lemma 1, final paragraph, sentence beginning Iterating the conditional estimate",
+    "path": "README.md",
+    "prior_credit": "Weiming Kong states and justifies this bound in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed. An independent reviewer of the first Lean4Human inventory of this edition pointed out that the bound is a separate statement from inequality (2).",
+    "revision": "470920011d997441b05359a8bad41439694572ba",
+    "sha256": "67537771eef9b70cf28ee188c9df0f0e0dedc9aec044a079b84af6714f909d88"
+  },
+  "source_digest": "67537771eef9b70cf28ee188c9df0f0e0dedc9aec044a079b84af6714f909d88",
+  "sources": {
+    "README.md": {
+      "sha256": "67537771eef9b70cf28ee188c9df0f0e0dedc9aec044a079b84af6714f909d88"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef levBlockSize {n r : ℕ} (B : Fin n → Fin (r + 1)) (i : Fin (r + 1)) : ℕ :=\n  (Finset.univ.filter fun j => B j = i).card\n\nnoncomputable def levFourierCoeff (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] {r : ℕ}\n    (B : Fin (Fintype.card G) → Fin (r + 1)) (χ : Fin (r + 1) → AddChar G ℂ) : ℂ :=\n  (∑ σ : Fin (Fintype.card G) ≃ G,\n      ∏ i : Fin (r + 1), χ i (∑ j : Fin (Fintype.card G), if B j = i then σ j else 0)) /\n    (Nat.factorial (Fintype.card G) : ℂ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] (r : ℕ)\n    (B : Fin (Fintype.card G) → Fin (r + 1)) (R : Fin (r + 1)) (χ : Fin (r + 1) → AddChar G ℂ),\n    (∀ i, 0 < levBlockSize B i) →\n    (∀ i, levBlockSize B i ≤ levBlockSize B R) →\n    8 ≤ Fintype.card G →\n    χ R = 1 →\n    (∃ i, χ i ≠ 1) →\n    ∀ m : ℕ, (∀ i, m ≤ levBlockSize B i) → m ≤ Fintype.card G / 8 →\n      ‖levFourierCoeff G B χ‖ ≤ ((3 : ℝ) / 4) ^ m\n",
+    "state": "preparing",
+    "target_digest": "79df099a6432568587d4b6b75097b752ba201c68d1d643396632b50145776f2c"
+  },
+  "target_id": "proposition"
+}

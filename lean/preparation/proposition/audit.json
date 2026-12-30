@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At depth zero the product of no pair factors is one, so the coefficient bound is one. If there is only the reservoir, no tuple satisfies the nontriviality premise.",
+      "clause": "tuple",
+      "conclusion": "A nontrivial component exists outside the reservoir because the separate reservoir condition makes that component trivial.",
+      "definitions": "The coefficient is the uniform expectation of the product of character values on block sums, normalized by the factorial.",
+      "dependencies": "Condition first on unordered pairs and unpaired entries to average independent orientations. Then expose the pairs alone and bound the conditional mean of each factor using the subset and pair moment estimates.",
+      "hypotheses": "The blocks are nonempty, the group order is at least eight, and the designated reservoir is largest. Some character is nontrivial, while the reservoir character is trivial. The depth fits each block and the size cutoff.",
+      "nonvacuity": "A partition of the cyclic order-eight group positions into two blocks of four admits depth one and the sign character on the other block. The exact average in this example is three thirty-fifths.",
+      "quantifiers": "A character tuple is quantified for every admissible block partition. At least one component is nontrivial.",
+      "scope_and_credit": "Kong's final paragraph in the proof of Lemma 1 states the coefficient bound. The proof uses standard unit-modulus additive characters and no restriction on their orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At depth zero the product of no pair factors is one, so the coefficient bound is one. If there is only the reservoir, no tuple satisfies the nontriviality premise.",
+      "clause": "reservoir",
+      "conclusion": "Multiplication by the reservoir character leaves the coefficient of the other coordinates unchanged.",
+      "definitions": "In the type of additive characters the multiplicative identity evaluates to one at every group element.",
+      "dependencies": "Condition first on unordered pairs and unpaired entries to average independent orientations. Then expose the pairs alone and bound the conditional mean of each factor using the subset and pair moment estimates.",
+      "hypotheses": "The blocks are nonempty, the group order is at least eight, and the designated reservoir is largest. Some character is nontrivial, while the reservoir character is trivial. The depth fits each block and the size cutoff.",
+      "nonvacuity": "A partition of the cyclic order-eight group positions into two blocks of four admits depth one and the sign character on the other block. The exact average in this example is three thirty-fifths.",
+      "quantifiers": "The chosen reservoir label is quantified and tied to a maximal block. Its character is fixed to the multiplicative identity.",
+      "scope_and_credit": "Kong's final paragraph in the proof of Lemma 1 states the coefficient bound. The proof uses standard unit-modulus additive characters and no restriction on their orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At depth zero the product of no pair factors is one, so the coefficient bound is one. If there is only the reservoir, no tuple satisfies the nontriviality premise.",
+      "clause": "depth",
+      "conclusion": "The maximal depth gives the printed bound. Since three quarters is below one, the estimate also holds for any smaller admissible depth.",
+      "definitions": "The two relevant blocks are disjoint and both contain at least that many positions, admitting the required disjoint matching of positions.",
+      "dependencies": "Condition first on unordered pairs and unpaired entries to average independent orientations. Then expose the pairs alone and bound the conditional mean of each factor using the subset and pair moment estimates.",
+      "hypotheses": "The blocks are nonempty, the group order is at least eight, and the designated reservoir is largest. Some character is nontrivial, while the reservoir character is trivial. The depth fits each block and the size cutoff.",
+      "nonvacuity": "A partition of the cyclic order-eight group positions into two blocks of four admits depth one and the sign character on the other block. The exact average in this example is three thirty-fifths.",
+      "quantifiers": "Every natural depth at most all block sizes and the floor of the order divided by eight can be used.",
+      "scope_and_credit": "Kong's final paragraph in the proof of Lemma 1 states the coefficient bound. The proof uses standard unit-modulus additive characters and no restriction on their orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At depth zero the product of no pair factors is one, so the coefficient bound is one. If there is only the reservoir, no tuple satisfies the nontriviality premise.",
+      "clause": "bound",
+      "conclusion": "Iterating the conditional factor bound at each exposed pair gives the geometric power. Fourier inversion is a subsequent use of this individual estimate.",
+      "definitions": "The event-free sum averages complex products over all orderings and takes the complex norm of the result.",
+      "dependencies": "Condition first on unordered pairs and unpaired entries to average independent orientations. Then expose the pairs alone and bound the conditional mean of each factor using the subset and pair moment estimates.",
+      "hypotheses": "The blocks are nonempty, the group order is at least eight, and the designated reservoir is largest. Some character is nontrivial, while the reservoir character is trivial. The depth fits each block and the size cutoff.",
+      "nonvacuity": "A partition of the cyclic order-eight group positions into two blocks of four admits depth one and the sign character on the other block. The exact average in this example is three thirty-fifths.",
+      "quantifiers": "The modulus bound applies to each nontrivial character tuple and to every legal depth after selecting the blocks.",
+      "scope_and_credit": "Kong's final paragraph in the proof of Lemma 1 states the coefficient bound. The proof uses standard unit-modulus additive characters and no restriction on their orders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9028b9f1af8e7232277c4699f232dabd985d0c55cb8325fe7cefbdf8d23d3506",
+  "repository": "lean4human/L4H-20261230-100034-4B54-JointFourierCoefficientsOfBlockSumsDecayGeometrically",
+  "reviewer_operation": "site-review-JqVl21yYnj8h8eQ1_ozZOTDVsy-44SQoL475CRipDmg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final part of the proof of Lemma 1 bounds each nontrivial joint Fourier coefficient for the vector of sums outside the reservoir. The Lean target specifies the coefficient, the omitted coordinate's trivial character, and the entire permitted depth range, so it fixes more than the marginal estimate.",
+  "source_digest": "67537771eef9b70cf28ee188c9df0f0e0dedc9aec044a079b84af6714f909d88",
+  "target_id": "proposition"
+}
