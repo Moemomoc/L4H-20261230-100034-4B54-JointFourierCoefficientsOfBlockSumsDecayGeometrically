@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-100034-4B54-JointFourierCoefficientsOfBlockSumsDecayGeometrically",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "79df099a6432568587d4b6b75097b752ba201c68d1d643396632b50145776f2c",
+      "source": {
+        "revision": "470920011d997441b05359a8bad41439694572ba",
+        "path": "README.md",
+        "sha256": "67537771eef9b70cf28ee188c9df0f0e0dedc9aec044a079b84af6714f909d88",
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 2 Joint block-sum estimates, page 2, proof of Lemma 1, final paragraph, sentence beginning Iterating the conditional estimate",
+        "prior_credit": "Weiming Kong states and justifies this bound in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed. An independent reviewer of the first Lean4Human inventory of this edition pointed out that the bound is a separate statement from inequality (2)."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Suppose $n\\ge 8$ and let $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$. Let $\\chi_i$, for $i\\ne R$, be characters of $G$ that are not all trivial. Then $$\\left|\\mathbb{E}\\prod_{i\\ne R}\\chi_i(U_i)\\right|\\le\\left(\\frac34\\right)^{m}.$$",
+          "title": "Decay of the joint Fourier coefficients of block sums in a random ordering of a finite abelian group",
+          "value": "The bound controls the whole joint law of the block sums on the Fourier side. It is strictly stronger information than the pointwise estimate of Lemma 1, which follows from it by Fourier inversion, and it is the step where the swapping argument is actually used."
+        },
+        "zh": {
+          "statement": "设 $G$ 是 $n$ 阶有限阿贝尔群，$x_1,\\dots,x_n$ 是其全体元素的均匀随机排列。把位置 $1,\\dots,n$ 分成 $r+1$ 个非空块 $B_0,\\dots,B_r$，大小为 $b_0,\\dots,b_r$，记 $U_i=\\sum_{j\\in B_i}x_j$，并取 $R$ 为最大的一块。设 $n\\ge 8$，并令 $m=\\min\\left(\\min_i b_i,\\lfloor n/8\\rfloor\\right)$。对每个 $i\\ne R$ 取 $G$ 的特征 $\\chi_i$，且它们不全平凡。则 $$\\left|\\mathbb{E}\\prod_{i\\ne R}\\chi_i(U_i)\\right|\\le\\left(\\frac34\\right)^{m}.$$",
+          "title": "有限阿贝尔群随机排列中分块和的联合傅里叶系数的衰减",
+          "value": "这一估计在傅里叶一侧控制了各分块和的整个联合分布。它比引理 1 的逐点估计包含更多信息，后者由它经傅里叶反演推出；配对交换的论证正是用在这一步。"
+        }
+      }
+    }
+  }
 }
